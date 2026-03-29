@@ -27,7 +27,7 @@ export const useFilter = (palettes: Palette[]) => {
       );
     }
 
-    if (filterState.selectedTags.length > 0 && filterState.selectedTags.includes('all')) {
+    if (filterState.selectedTags.length > 0 && !filterState.selectedTags.includes('all')) {
       result = result.filter((p) =>
         filterState.selectedTags.some((tag) => p.tags.includes(tag))
       );

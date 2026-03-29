@@ -28,16 +28,16 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center justify-between h-14 sm:h-16">
+          <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25 flex-shrink-0">
-              <span className="text-white text-lg sm:text-xl">🎨</span>
+              <span className="text-white text-base sm:text-xl">🎨</span>
             </div>
-            <div className="leading-tight">
-              <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
+            <div className="flex flex-col justify-center min-w-0 h-full">
+              <h1 className="text-sm sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap leading-tight">
                 Color Palette
               </h1>
-              <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 -mt-0.5">Discover & Create</p>
+              <p className="text-[9px] sm:text-xs text-gray-500 dark:text-gray-400 leading-tight mt-0">Discover & Create</p>
             </div>
           </div>
 
