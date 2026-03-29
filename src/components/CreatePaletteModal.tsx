@@ -25,7 +25,7 @@ export const CreatePaletteModal: React.FC<CreatePaletteModalProps> = ({ isOpen, 
   if (!isOpen) return null;
 
   const handleAddColor = () => {
-    if (colors.length <=4) {
+    if (colors.length < 4) {
       setColors([...colors, getRandomColor()]);
     }
   };
@@ -52,8 +52,8 @@ export const CreatePaletteModal: React.FC<CreatePaletteModalProps> = ({ isOpen, 
       setError('Please enter a palette name');
       return;
     }
-    if (colors.length < 2) {
-      setError('Palette must have at least 2 colors');
+    if (colors.length < 4) {
+      setError('Palette must have at least 4 colors');
       return;
     }
     onCreate(paletteName.trim(), colors);
@@ -142,7 +142,7 @@ export const CreatePaletteModal: React.FC<CreatePaletteModalProps> = ({ isOpen, 
                 >
                   Randomize
                 </button>
-                {colors.length < 6 && (
+                {colors.length < 4 && (
                   <button
                     onClick={handleAddColor}
                     className="px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-green-500/10 to-emerald-500/10 hover:from-green-500/20 hover:to-emerald-500/20 text-green-600 dark:text-green-400 rounded-lg transition-all duration-300 border border-green-200/50 dark:border-green-800/50 hover:border-green-300 dark:hover:border-green-700 hover:shadow-md hover:shadow-green-500/20 flex items-center gap-1.5"
@@ -212,7 +212,8 @@ export const CreatePaletteModal: React.FC<CreatePaletteModalProps> = ({ isOpen, 
             </button>
             <button
               onClick={handleCreate}
-              className="group relative flex-1 px-4 py-3 text-white overflow-hidden rounded-xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-violet-500/40 hover:scale-[1.02] active:scale-[0.98]"
+              disabled={colors.length < 4}
+              className="group relative flex-1 px-4 py-3 text-white overflow-hidden rounded-xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-violet-500/40 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600"></div>
               <div className="absolute inset-0 bg-gradient-to-r from-violet-400 via-purple-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

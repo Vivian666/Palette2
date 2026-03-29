@@ -34,8 +34,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, colors, onClos
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-lg w-full max-h-[80vh] overflow-hidden animate-slide-down">
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col animate-slide-down">
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <h2 className="text-lg font-semibold text-gray-800 dark:text-white">Export Palette</h2>
           <button
             onClick={onClose}
@@ -45,7 +45,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, colors, onClos
           </button>
         </div>
 
-        <div className="p-4">
+        <div className="p-4 overflow-y-auto flex-1 min-h-0">
           <div className="grid grid-cols-4 gap-2 mb-6">
             {colors.map((color, i) => (
               <div
@@ -111,9 +111,12 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, colors, onClos
             </div>
           </div>
 
+        </div>
+
+        <div className="p-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
           <button
             onClick={handleDownload}
-            className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl transition-all"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-medium shadow-lg hover:shadow-xl transition-all"
           >
             <Download size={18} />
             Download Palette
