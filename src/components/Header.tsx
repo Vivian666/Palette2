@@ -28,16 +28,18 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between min-h-16 py-2">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25 flex-shrink-0">
               <span className="text-white text-lg sm:text-xl">🎨</span>
             </div>
-            <div className="leading-tight">
-              <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
+            <div className="flex flex-col justify-center min-w-0">
+              <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent truncate leading-none">
                 Color Palette
               </h1>
-              <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 -mt-0.5">Discover & Create</p>
+              <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 truncate mt-1 leading-none">
+                Discover & Create
+              </p>
             </div>
           </div>
 
