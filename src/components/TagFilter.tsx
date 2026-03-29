@@ -35,6 +35,16 @@ export const TagFilter: React.FC<TagFilterProps> = ({
         )}
       </div>
       <div className="flex flex-wrap gap-1 sm:gap-2 max-h-16 sm:max-h-24 overflow-y-auto">
+        <button
+          onClick={() => onToggleTag('all')}
+          className={`px-2 py-1 rounded-full text-[10px] sm:text-xs font-medium transition-all ${
+            selectedTags.includes('all')
+              ? 'bg-violet-500 text-white shadow-md shadow-violet-500/25'
+              : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+          }`}
+        >
+          All
+        </button>
         {allTags.map((tag) => (
           <button
             key={tag}

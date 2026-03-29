@@ -5,7 +5,7 @@ export const useFilter = (palettes: Palette[]) => {
   const [filterState, setFilterState] = useState<FilterState>({
     searchQuery: '',
     sortBy: 'popular',
-    selectedTags: [],
+    selectedTags: ['all'],
   });
 
   const allTags = useMemo(() => {
@@ -27,7 +27,7 @@ export const useFilter = (palettes: Palette[]) => {
       );
     }
 
-    if (filterState.selectedTags.length > 0) {
+    if (filterState.selectedTags.length > 0 && filterState.selectedTags.includes('all')) {
       result = result.filter((p) =>
         filterState.selectedTags.some((tag) => p.tags.includes(tag))
       );
@@ -58,9 +58,28 @@ export const useFilter = (palettes: Palette[]) => {
 
   const toggleTag = useCallback((tag: string) => {
     setFilterState((prev) => {
-      const selectedTags = prev.selectedTags.includes(tag)
-        ? prev.selectedTags.filter((t) => t !== tag)
-        : [...prev.selectedTags, tag];
+      let selectedTags = [...prev.selectedTags];
+      
+      if (tag === 'all') {
+        // If "all" is selected, deselect all other tags
+        if (selectedTags.includes('all')) {
+          selectedTags = [];
+        } else {
+          selectedTags = ['all'];
+        }
+      } else {
+        // For other tags, toggle normally
+        if (selectedTags.includes(tag)) {
+          selectedTags = selectedTags.filter((t) => t !== tag);
+        } else {
+          selectedTags = [...selectedTags, tag];
+        }
+        // If "all" was selected and we select another tag, remove "all"
+        if (selectedTags.includes('all') && selectedTags.length > 1) {
+          selectedTags = selectedTags.filter((t) => t !== 'all');
+        }
+      }
+      
       return { ...prev, selectedTags };
     });
   }, []);
@@ -69,7 +88,7 @@ export const useFilter = (palettes: Palette[]) => {
     setFilterState({
       searchQuery: '',
       sortBy: 'popular',
-      selectedTags: [],
+      selectedTags: ['all'],
     });
   }, []);
 

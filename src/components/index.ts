@@ -5,3 +5,4 @@ export { Header } from './Header';
 export { TagFilter } from './TagFilter';
 export { ExportModal } from './ExportModal';
 export { EmptyState } from './EmptyState';
+export { CreatePaletteModal } from './CreatePaletteModal';

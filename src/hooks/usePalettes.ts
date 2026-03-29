@@ -45,6 +45,7 @@ export const usePalettes = () => {
   const [palettes, setPalettes] = useState<Palette[]>(INITIAL_PALETTES);
   const [likedPalettes, setLikedPalettes] = useState<Set<string>>(new Set());
   const [breedingData, setBreedingData] = useState<BreedingData | null>(null);
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   const handleLike = useCallback((id: string) => {
     setPalettes((prev) =>
@@ -69,27 +70,25 @@ export const usePalettes = () => {
     return color;
   }, []);
 
-  const handleRegenerate = useCallback((id: string) => {
-    setPalettes((prev) =>
-      prev.map((p) => {
-        if (p.id !== id) return p;
-        const newColors = p.colors.map(() => getRandomColor());
-        return { ...p, colors: newColors };
-      })
-    );
-  }, []);
-
   const handleDelete = useCallback((id: string) => {
     setPalettes((prev) => prev.filter((p) => p.id !== id));
   }, []);
 
-  const handleAddPalette = useCallback(() => {
+  const openCreateModal = useCallback(() => {
+    setShowCreateModal(true);
+  }, []);
+
+  const closeCreateModal = useCallback(() => {
+    setShowCreateModal(false);
+  }, []);
+
+  const handleCreatePalette = useCallback((name: string, colors: string[]) => {
     const newPalette: Palette = {
       id: generateId(),
-      colors: Array.from({ length: 4 }, () => getRandomColor()),
-      name: generateRandomName(),
+      colors,
+      name,
       likes: 0,
-      tags: ['new', 'custom'],
+      tags: ['custom'],
     };
     setPalettes((prev) => [newPalette, ...prev]);
   }, []);
@@ -129,11 +128,13 @@ export const usePalettes = () => {
     palettes,
     likedPalettes,
     breedingData,
+    showCreateModal,
     handleLike,
     handleCopy,
-    handleRegenerate,
     handleDelete,
-    handleAddPalette,
+    openCreateModal,
+    closeCreateModal,
+    handleCreatePalette,
     startBreeding,
     advanceBreedingStage,
     completeBreeding,

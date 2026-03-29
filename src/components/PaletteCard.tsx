@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Copy, RefreshCw, Eye, Check } from 'lucide-react';
+import { Heart, Copy, Eye, Check } from 'lucide-react';
 import { Palette } from '../types/palette';
 import { getTextColor, copyToClipboard } from '../utils/colorUtils';
 
@@ -9,7 +9,6 @@ interface PaletteCardProps {
   isDragging: boolean;
   onLike: (id: string) => void;
   onCopy: (color: string) => void;
-  onRegenerate: (id: string) => void;
   onExport: (colors: string[]) => void;
   onDragStart: (e: React.DragEvent, palette: Palette) => void;
   onDragOver: (e: React.DragEvent, palette: Palette) => void;
@@ -24,7 +23,6 @@ export const PaletteCard: React.FC<PaletteCardProps> = ({
   isDragging,
   onLike,
   onCopy,
-  onRegenerate,
   onExport,
   onDragStart,
   onDragOver,
@@ -108,22 +106,13 @@ export const PaletteCard: React.FC<PaletteCardProps> = ({
         </div>
 
         <div className="flex items-center justify-end">
-          <div className="flex gap-1">
-            <button
-              onClick={() => onRegenerate(palette.id)}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
-              title="Regenerate colors"
-            >
-              <RefreshCw size={14} className="text-gray-500 dark:text-gray-400" />
-            </button>
-            <button
-              onClick={() => onExport(palette.colors)}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
-              title="View palette"
-            >
-              <Eye size={14} className="text-gray-500 dark:text-gray-400" />
-            </button>
-          </div>
+          <button
+            onClick={() => onExport(palette.colors)}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            title="View palette"
+          >
+            <Eye size={14} className="text-gray-500 dark:text-gray-400" />
+          </button>
         </div>
       </div>
     </div>

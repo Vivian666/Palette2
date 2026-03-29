@@ -7,6 +7,7 @@ import {
   TagFilter,
   ExportModal,
   EmptyState,
+  CreatePaletteModal,
 } from './components';
 import { usePalettes, useFilter, useDrag, useUI } from './hooks';
 import './styles/animations.css';
@@ -17,9 +18,11 @@ const PaletteApp: React.FC = () => {
     palettes,
     likedPalettes,
     breedingData,
+    showCreateModal,
     handleLike,
-    handleRegenerate,
-    handleAddPalette,
+    openCreateModal,
+    closeCreateModal,
+    handleCreatePalette,
     startBreeding,
     advanceBreedingStage,
     completeBreeding,
@@ -74,7 +77,7 @@ const PaletteApp: React.FC = () => {
         sortBy={filterState.sortBy}
         onToggleDarkMode={toggleDarkMode}
         onToggleViewMode={toggleViewMode}
-        onAddPalette={handleAddPalette}
+        onAddPalette={openCreateModal}
         onSearchChange={setSearchQuery}
         onSortChange={setSortBy}
       />
@@ -115,7 +118,6 @@ const PaletteApp: React.FC = () => {
                 isDragging={dragState.isDragging && dragState.draggedPalette?.id === palette.id}
                 onLike={handleLike}
                 onCopy={onCopy}
-                onRegenerate={handleRegenerate}
                 onExport={openExportModal}
                 onDragStart={handleDragStart}
                 onDragOver={handleDragOver}
@@ -131,6 +133,12 @@ const PaletteApp: React.FC = () => {
       {toast.visible && <Toast message={toast.message} onClose={hideToast} />}
 
       {breedingData && <BreedingOverlay data={breedingData} onComplete={completeBreeding} />}
+
+      <CreatePaletteModal
+        isOpen={showCreateModal}
+        onClose={closeCreateModal}
+        onCreate={handleCreatePalette}
+      />
 
       <ExportModal
         isOpen={showExportModal}
