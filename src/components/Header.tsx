@@ -33,11 +33,11 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25 flex-shrink-0">
               <span className="text-white text-lg sm:text-xl">🎨</span>
             </div>
-            <div className="leading-tight">
-              <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
+            <div className="flex flex-col justify-center">
+              <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap my-0">
                 Color Palette
               </h1>
-              <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 -mt-0.5">Discover & Create</p>
+              <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap my-0">Discover &amp; Create</p>
             </div>
           </div>
 
